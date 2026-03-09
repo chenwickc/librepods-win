@@ -1,6 +1,6 @@
 >[!IMPORTANT]
-Development paused due to lack of time until 17th May 2026 (JEE Advanced). PRs and issues might not be responded to until then.
-
+Official edition's development paused due to lack of time until 17th May 2026 (JEE Advanced). PRs and issues might not be responded to until then.
+Currently, this repo is **developing**. Please do not waste you time on trying install it on your PC!
 ![LibrePods Banner](./imgs/banner.png)
 
 ## What is LibrePods?
