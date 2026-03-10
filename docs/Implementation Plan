@@ -1,0 +1,51 @@
+# AirPods Windows 迁移方案与架构分析
+
+## 1. Linux 和 Android 是如何实现与 AirPods 的通信与控制的？
+
+它们的核心通信机制都是基于苹果的 **AACP (Apple Accessory Communication Protocol)**，这是一个运行在 **L2CAP** (Logical Link Control and Adaptation Protocol) 协议之上的私有协议。
+
+### Linux 版的实现机制
+在 `linux/main.cpp` 中可以清楚地看到：
+* **蓝牙连接**：Linux 端使用了 Qt 框架的 `QBluetoothSocket`，并指明使用 L2CAP 协议 (`QBluetoothServiceInfo::L2capProtocol`)。
+* **服务发现**：它通过连接到 AirPods 特定的服务 UUID `74ec2172-0bad-4d01-8f77-997b2be0722a` 建立 L2CAP 层的 sockets 通信通道（对应的 PSM 通常为 `0x1001` 或 `4097`）。
+* **协议解析**：一旦连接成功，就会发送握手包 (`HANDSHAKE`)，之后 AirPods 就会源源不断地回复电量、佩戴状态、降噪模式等数据包。这些数据包在 `airpods_packets.h` 中有着严格的二进制格式定义（比如以 `04 00 04 00` 打头）。
+
+### Android 版的实现机制
+* **核心管理器**：在 `android/app/.../utils/AACPManager.kt` 中可以看到类似的字节流构造和解析逻辑，对应各种 Opcodes（如 `0x04` 是电池，`0x09` 是控制命令，`0x06` 是佩戴检测）。
+* **系统限制与突破**：Android 系统的原生蓝牙栈对自定义 L2CAP 通道的支持有 Bug（如 README 中所述，需要 Android 13+ 并且有特定的 Bug）。这也是为什么该软件在 Android 上需要 **Root 以及 Xposed 模块**（如 `l2c_fcr_hook.cpp` 和本地补丁）来拦截或者修复系统对底层蓝牙 L2CAP 的限制，从而成功与被锁定的 PSM 通道对话。
+
+---
+
+## 2. 在 Windows 版本上怎么迁移功能？
+
+要在 Windows 上实现相同的功能，最核心的难点在于 **如何在 Windows 上建立与 AirPods 的 L2CAP 连接**。由于 Qt 的 `QBluetoothSocket(L2capProtocol)` 在 Windows 上的支持经常受限于系统 API 的底层实现（通常不支持直接的 L2CAP 端口绑定），我们需要采用原生/混合的方式。
+
+### 迁移计划与架构设计
+
+#### 步骤 1：使用 Winsock (Native API) 建立 L2CAP 通信
+Windows 从较早版本就通过 Winsock 提供了对传统蓝牙 (Classic Bluetooth) L2CAP 的支持。我们需要抛弃或者重写 Qt 在 Windows 上的 Socket 层，改用 `<winsock2.h>` 和 `<ws2bth.h>` 原生建立连接：
+```cpp
+// 伪代码示例：
+SOCKET btSocket = socket(AF_BTH, SOCK_SEQPACKET, BTHPROTO_L2CAP);
+SOCKADDR_BTH sab;
+memset(&sab, 0, sizeof(sab));
+sab.addressFamily = AF_BTH;
+sab.btAddr = airPodsMacAddress; 
+sab.port = 0x1001; // AirPods L2CAP PSM 端口
+connect(btSocket, (SOCKADDR *)&sab, sizeof(sab));
+```
+也可以通过前面提到的 Service UUID `74ec2172-0bad-4d01-8f77-997b2be0722a` 在 Windows 的 SDP 服务中查询实际的 PSM 端口然后再进行连接。
+
+#### 步骤 2：封装跨平台的 `AirPodsSocket` 层 
+为了不破坏现有的架构（复用 `airpods_packets.h` 中优秀的协议解析代码），可以创建一个继承自 `QIODevice` 的封装类，比如 `WindowsL2capSocket`。
+- Linux 平台继续使用 `QBluetoothSocket`。
+- Windows 平台使用 `WindowsL2capSocket`（内部是一个 Winsock 线程，并通过 Qt 的信号槽 `readyRead()` 等将底层 byte 流抛给上层应用）。
+
+#### 步骤 3：复用业务逻辑 (Business Logic)
+无论是降噪控制 (Noise Control)、电量显示、自动入耳检测 (Ear Detection)，其实质都是往建立好的 Socket 里写入特定的 `QByteArray`（从 `AAP Definitions.md` 里可查对应的 Hex Payload）。因此只要底层 Socket 通了，大部分的 Linux C++ 业务代码（如 `linux/main.cpp` 中的 `parseData` 和包构造）可以 **完全原封不动地跨平台复用**。
+
+#### 步骤 4：Windows BLE 补充功能限制
+如果涉及到查找临近设备（Magic Pairing、抓包广播）或进行空间音频的 Head Tracking 连接，可能需要用到 Windows 的 UWP 蓝牙 API (`Windows.Devices.Bluetooth`)，这就需要 C++/WinRT 或 WinRT 头文件的大量互操作支持。初期迁移可以先专注 Classic Bluetooth L2CAP 下的基础控制能力。
+
+### 结论
+**核心路径**：将 `main.cpp` 中建立和管理 `QBluetoothSocket` 的逻辑抽象出来 -> 针对 Windows 平台用 Winsock / `ws2bth.h` 编写一个专用的 L2CAP Socket 管理器 -> 其余数据包的解包和组包部分 100% 共享 Linux 版本的 C++ 代码。
