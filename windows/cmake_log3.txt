@@ -1,0 +1,65 @@
+-- Building for: Visual Studio 17 2022
+-- Selecting Windows SDK version 10.0.26100.0 to target Windows 10.0.26200.
+-- The CXX compiler identification is MSVC 19.44.35221.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: C:/Program Files/Microsoft Visual Studio/2022/Community/VC/Tools/MSVC/14.44.35207/bin/Hostx64/x64/cl.exe - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Failed
+-- Looking for pthread_create in pthreads
+-- Looking for pthread_create in pthreads - not found
+-- Looking for pthread_create in pthread
+-- Looking for pthread_create in pthread - not found
+-- Found Threads: TRUE
+-- Performing Test HAVE_STDATOMIC
+-- Performing Test HAVE_STDATOMIC - Success
+-- Found WrapAtomic: TRUE
+-- Could NOT find Qt6LinguistTools (missing: Qt6LinguistTools_DIR)
+CMake Warning at D:/dev/vcpkg/scripts/buildsystems/vcpkg.cmake:908 (_find_package):
+  Found package configuration file:
+
+    D:/dev/vcpkg/installed/x64-windows/share/Qt6/Qt6Config.cmake
+
+  but it set Qt6_FOUND to FALSE so package "Qt6" is considered to be NOT
+  FOUND.  Reason given by package:
+
+  Failed to find required Qt component "LinguistTools".
+
+  Expected Config file at
+  "D:/dev/vcpkg/installed/x64-windows/share/Qt6LinguistTools/Qt6LinguistToolsConfig.cmake"
+  does NOT exist
+
+
+
+  Configuring with --debug-find-pkg=Qt6LinguistTools might reveal details why
+  the package was not found.
+
+  Configuring with -DQT_DEBUG_FIND_PACKAGE=ON will print the values of some
+  of the path variables that find_package uses to try and find the package.
+
+Call Stack (most recent call first):
+  CMakeLists.txt:8 (find_package)
+
+
+-- Found OpenSSL: optimized;D:/dev/vcpkg/installed/x64-windows/lib/libcrypto.lib;debug;D:/dev/vcpkg/installed/x64-windows/debug/lib/libcrypto.lib (found version "3.6.1")
+CMake Warning (dev) at D:/dev/vcpkg/installed/x64-windows/share/Qt6Core/Qt6CoreMacros.cmake:3474 (message):
+  Qt policy QTP0001 is not set: ':/qt/qml/' is the default resource prefix
+  for QML modules.  Check https://doc.qt.io/qt-6/qt-cmake-policy-qtp0001.html
+  for policy details.  Use the qt_policy command to set the policy and
+  suppress this warning.
+
+Call Stack (most recent call first):
+  D:/dev/vcpkg/installed/x64-windows/share/Qt6Qml/Qt6QmlMacros.cmake:741 (__qt_internal_setup_policy)
+  D:/dev/vcpkg/installed/x64-windows/share/Qt6Qml/Qt6QmlMacros.cmake:1405 (qt6_add_qml_module)
+  CMakeLists.txt:51 (qt_add_qml_module)
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+CMake Warning at CMakeLists.txt:101 (message):
+  Qt6::lrelease not found.  Translations will not be built.
+
+
+-- Configuring done (8.3s)
+-- Generating done (0.9s)
+-- Build files have been written to: D:/dev/librepods-win-self/librepods-win/windows/build

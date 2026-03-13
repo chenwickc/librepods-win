@@ -1,0 +1,21 @@
+閫傜敤浜?.NET Framework MSBuild 鐗堟湰 17.14.23+b0019275e
+
+  1>Automatic MOC and UIC for target librepods
+  Running AUTOMOC file extraction for target librepods
+  Running moc --collect-json for target librepods
+  Automatic QML type registration for target librepods
+  Generating .rcc/qmlcache/librepods_Main_qml.cpp, .rcc/qmlcache/librepods_Main_qml.cpp.aotstats
+  Generating .rcc/qmlcache/librepods_BatteryIndicator_qml.cpp, .rcc/qmlcache/librepods_BatteryIndicator_qml.cpp.aotstats
+  Generating .rcc/qmlcache/librepods_SegmentedControl_qml.cpp, .rcc/qmlcache/librepods_SegmentedControl_qml.cpp.aotstats
+  Generating .rcc/qmlcache/librepods_PodColumn_qml.cpp, .rcc/qmlcache/librepods_PodColumn_qml.cpp.aotstats
+  Generating .rcc/qmlcache/librepods_Icon_qml.cpp, .rcc/qmlcache/librepods_Icon_qml.cpp.aotstats
+  Generating .rcc/qmlcache/librepods_KeysQRDialog_qml.cpp, .rcc/qmlcache/librepods_KeysQRDialog_qml.cpp.aotstats
+  librepods_BatteryIndicator_qml.cpp
+  librepods_Icon_qml.cpp
+  librepods_KeysQRDialog_qml.cpp
+  librepods_Main_qml.cpp
+  librepods_PodColumn_qml.cpp
+  librepods_SegmentedControl_qml.cpp
+  姝ｅ湪鐢熸垚浠ｇ爜...
+  librepods_qmltyperegistrations.cpp
+LINK : fatal error LNK1104: 鏃犳硶鎵撳紑鏂囦欢鈥淒:\dev\librepods-win-self\librepods-win\windows\build\Release\librepods.exe鈥?[D:\dev\librepods-win-self\librepods-win\windows\build\librepods.vcxproj]

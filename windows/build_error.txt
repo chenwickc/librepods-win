@@ -1,0 +1,10 @@
+閫傜敤浜?.NET Framework MSBuild 鐗堟湰 17.14.23+b0019275e
+
+  1>Automatic MOC and UIC for target librepods
+  Running AUTOMOC file extraction for target librepods
+  Running moc --collect-json for target librepods
+  WindowsL2capSocket.cpp
+D:\dev\librepods-win-self\librepods-win\windows\WindowsL2capSocket.cpp(27,26): error C2509: 鈥渋sOpen鈥? 鎴愬憳鍑芥暟娌℃湁鍦ㄢ€淲indowsL2capSocket鈥濅腑澹版槑 [D:\dev\librepods-win-self\librepods-win\windows\build\librepods.vcxproj]
+      D:\dev\librepods-win-self\librepods-win\windows\WindowsL2capSocket.h(16,7):
+      鍙傝鈥淲indowsL2capSocket鈥濈殑澹版槑
+  

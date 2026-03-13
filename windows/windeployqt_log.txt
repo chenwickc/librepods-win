@@ -1,0 +1,3 @@
+Warning: Translations will not be available due to the following error.
+Cannot open D:/dev/vcpkg/installed/x64-windows/translations/Qt6/catalogs.json
+Unable to find dependent libraries of D:\dev\vcpkg\installed\x64-windows\bin\Qt6Quickd.dll :Cannot open 'D:/dev/vcpkg/installed/x64-windows/bin/Qt6Quickd.dll': 

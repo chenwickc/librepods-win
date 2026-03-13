@@ -7,7 +7,7 @@ root-module-manual
 testing.py
 .DS_Store
 CMakeLists.txt.user*
-
+.vs
 # Android Template
 
 

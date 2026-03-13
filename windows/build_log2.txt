@@ -1,0 +1,51 @@
+閫傜敤浜?.NET Framework MSBuild 鐗堟湰 17.14.23+b0019275e
+
+  1>Automatic MOC and UIC for target librepods
+  Running AUTOMOC file extraction for target librepods
+  Running moc --collect-json for target librepods
+  mocs_compilation_Debug.cpp
+D:\dev\librepods-win-self\librepods-win\windows\BluetoothMonitor.h(26,26): error C4430: 缂哄皯绫诲瀷璇存槑绗?- 鍋囧畾涓?int銆傛敞鎰? C++ 涓嶆敮鎸侀粯璁?int [D:\dev\librepods-win-self\librepods-win\windows\build\librepods.vcxproj]
+  (缂栬瘧婧愭枃浠垛€渓ibrepods_autogen/mocs_compilation_Debug.cpp鈥?
+  
+D:\dev\librepods-win-self\librepods-win\windows\BluetoothMonitor.h(26,53): error C2143: 璇硶閿欒: 缂哄皯鈥?鈥?鍦ㄢ€?鈥濈殑鍓嶉潰) [D:\dev\librepods-win-self\librepods-win\windows\build\librepods.vcxproj]
+  (缂栬瘧婧愭枃浠垛€渓ibrepods_autogen/mocs_compilation_Debug.cpp鈥?
+  
+  main.cpp
+D:\dev\librepods-win-self\librepods-win\windows\BluetoothMonitor.h(26,26): error C4430: 缂哄皯绫诲瀷璇存槑绗?- 鍋囧畾涓?int銆傛敞鎰? C++ 涓嶆敮鎸侀粯璁?int [D:\dev\librepods-win-self\librepods-win\windows\build\librepods.vcxproj]
+  (缂栬瘧婧愭枃浠垛€?./main.cpp鈥?
+  
+D:\dev\librepods-win-self\librepods-win\windows\BluetoothMonitor.h(26,53): error C2143: 璇硶閿欒: 缂哄皯鈥?鈥?鍦ㄢ€?鈥濈殑鍓嶉潰) [D:\dev\librepods-win-self\librepods-win\windows\build\librepods.vcxproj]
+  (缂栬瘧婧愭枃浠垛€?./main.cpp鈥?
+  
+  WindowsL2capSocket.cpp
+  trayiconmanager.cpp
+  BluetoothMonitor.cpp
+D:\dev\librepods-win-self\librepods-win\windows\BluetoothMonitor.h(26,26): error C4430: 缂哄皯绫诲瀷璇存槑绗?- 鍋囧畾涓?int銆傛敞鎰? C++ 涓嶆敮鎸侀粯璁?int [D:\dev\librepods-win-self\librepods-win\windows\build\librepods.vcxproj]
+  (缂栬瘧婧愭枃浠垛€?./BluetoothMonitor.cpp鈥?
+  
+D:\dev\librepods-win-self\librepods-win\windows\BluetoothMonitor.h(26,53): error C2143: 璇硶閿欒: 缂哄皯鈥?鈥?鍦ㄢ€?鈥濈殑鍓嶉潰) [D:\dev\librepods-win-self\librepods-win\windows\build\librepods.vcxproj]
+  (缂栬瘧婧愭枃浠垛€?./BluetoothMonitor.cpp鈥?
+  
+D:\dev\librepods-win-self\librepods-win\windows\BluetoothMonitor.cpp(22,24): error C2511: 鈥渂ool BluetoothMonitor::isAirPodsDevice(const QBluetoothDeviceInfo &)鈥?鈥淏luetoothMonitor鈥濅腑娌℃湁鎵惧埌閲嶈浇鐨勬垚鍛樺嚱鏁?[D:\dev\librepods-win-self\librepods-win\windows\build\librepods.vcxproj]
+      D:\dev\librepods-win-self\librepods-win\windows\BluetoothMonitor.h(7,7):
+      鍙傝鈥淏luetoothMonitor鈥濈殑澹版槑
+  
+D:\dev\librepods-win-self\librepods-win\windows\BluetoothMonitor.cpp(36,13): error C2664: 鈥渂ool BluetoothMonitor::isAirPodsDevice(const int)鈥? 鏃犳硶灏嗗弬鏁?1 浠庘€淨BluetoothDeviceInfo鈥濊浆鎹负鈥渃onst int鈥?[D:\dev\librepods-win-self\librepods-win\windows\build\librepods.vcxproj]
+      D:\dev\librepods-win-self\librepods-win\windows\BluetoothMonitor.cpp(36,29):
+      娌℃湁鍙敤浜庢墽琛岃杞崲鐨勭敤鎴峰畾涔夌殑杞崲杩愮畻绗︼紝鎴栬€呮棤娉曡皟鐢ㄨ杩愮畻绗?
+      D:\dev\librepods-win-self\librepods-win\windows\BluetoothMonitor.h(26,10):
+      鍙傝鈥淏luetoothMonitor::isAirPodsDevice鈥濈殑澹版槑
+      D:\dev\librepods-win-self\librepods-win\windows\BluetoothMonitor.cpp(36,13):
+      灏濊瘯鍖归厤鍙傛暟鍒楄〃鈥?QBluetoothDeviceInfo)鈥濇椂
+  
+D:\dev\librepods-win-self\librepods-win\windows\BluetoothMonitor.cpp(49,9): error C2664: 鈥渂ool BluetoothMonitor::isAirPodsDevice(const int)鈥? 鏃犳硶灏嗗弬鏁?1 浠庘€淨BluetoothDeviceInfo鈥濊浆鎹负鈥渃onst int鈥?[D:\dev\librepods-win-self\librepods-win\windows\build\librepods.vcxproj]
+      D:\dev\librepods-win-self\librepods-win\windows\BluetoothMonitor.cpp(49,25):
+      娌℃湁鍙敤浜庢墽琛岃杞崲鐨勭敤鎴峰畾涔夌殑杞崲杩愮畻绗︼紝鎴栬€呮棤娉曡皟鐢ㄨ杩愮畻绗?
+      D:\dev\librepods-win-self\librepods-win\windows\BluetoothMonitor.h(26,10):
+      鍙傝鈥淏luetoothMonitor::isAirPodsDevice鈥濈殑澹版槑
+      D:\dev\librepods-win-self\librepods-win\windows\BluetoothMonitor.cpp(49,9):
+      灏濊瘯鍖归厤鍙傛暟鍒楄〃鈥?QBluetoothDeviceInfo)鈥濇椂
+  
+  bleutils.cpp
+  qrc_librepods_raw_qml_0.cpp
+  姝ｅ湪鐢熸垚浠ｇ爜...
